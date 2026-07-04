@@ -1,0 +1,10 @@
+# API keys - never commit these
+.env
+
+# Chrome build artifacts
+*.crx
+*.pem
+
+# OS files
+.DS_Store
+Thumbs.db

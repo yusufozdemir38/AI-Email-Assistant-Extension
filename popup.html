@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Email Assistant</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+<!-- API Key kurulum ekranı -->
+<div id="setup-screen" class="screen hidden">
+  <div class="setup-box">
+    <div class="logo">📧</div>
+    <h2>AI Email Assistant</h2>
+    <p>Başlamak için Gemini API key'ini gir.</p>
+    <input type="password" id="key-input" placeholder="Gemini API Key (AIza...)" />
+    <button id="save-key-btn" class="btn-primary">Kaydet ve Başla</button>
+    <a href="https://aistudio.google.com/apikey" target="_blank" class="link">API key al →</a>
+  </div>
+</div>
+
+<!-- Ana ekran -->
+<div id="main-screen" class="screen hidden">
+
+  <!-- Üst bar -->
+  <div class="topbar">
+    <span class="topbar-title">📧 AI Email Assistant</span>
+    <div class="topbar-actions">
+      <button id="refresh-btn" class="icon-btn" title="Mailleri yenile">↻</button>
+      <button id="settings-btn" class="icon-btn" title="Ayarlar">⚙</button>
+    </div>
+  </div>
+
+  <!-- Filtre butonları -->
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">Tümü</button>
+    <button class="filter-btn" data-filter="High">🔴 Yüksek</button>
+    <button class="filter-btn" data-filter="Medium">🟡 Orta</button>
+    <button class="filter-btn" data-filter="Low">🟢 Düşük</button>
+  </div>
+
+  <!-- Özet banner -->
+  <div id="summary-banner" class="hidden">
+    <div class="banner-item"><span id="b-high">0</span><small>Önemli</small></div>
+    <div class="banner-item"><span id="b-total">0</span><small>Toplam</small></div>
+    <div class="banner-item"><span id="b-unread">0</span><small>Analiz bekliyor</small></div>
+  </div>
+
+  <!-- Yükleniyor -->
+  <div id="loading" class="hidden">
+    <div class="spinner"></div>
+    <p id="loading-text">Mailler yükleniyor...</p>
+  </div>
+
+  <!-- Mail listesi -->
+  <div id="email-list"></div>
+
+</div>
+
+<!-- Mail detay ekranı -->
+<div id="detail-screen" class="screen hidden">
+  <div class="topbar">
+    <button id="back-btn" class="icon-btn">← Geri</button>
+    <span class="topbar-title" id="detail-subject"></span>
+  </div>
+
+  <div id="detail-content">
+    <div class="detail-meta">
+      <div><strong>Gönderen:</strong> <span id="detail-sender"></span></div>
+      <div><strong>Tarih:</strong> <span id="detail-date"></span></div>
+    </div>
+
+    <div id="analysis-box" class="hidden">
+      <div class="analysis-row">
+        <span class="badge" id="a-category"></span>
+        <span class="badge" id="a-importance"></span>
+        <span class="badge" id="a-sentiment"></span>
+      </div>
+      <div class="summary-box">
+        <strong>Özet:</strong>
+        <p id="a-summary"></p>
+      </div>
+      <div class="action-box">
+        <strong>Önerilen aksiyon:</strong>
+        <p id="a-action"></p>
+      </div>
+    </div>
+
+    <div id="analyze-btn-wrap">
+      <button id="analyze-btn" class="btn-primary">🤖 Analiz Et</button>
+    </div>
+
+    <div class="section-title">Mail İçeriği</div>
+    <div id="detail-body"></div>
+
+    <div class="section-title">Cevap Taslağı</div>
+    <div id="reply-section">
+      <button id="gen-reply-btn" class="btn-secondary">✉️ Generate Reply</button>
+      <textarea id="reply-box" class="hidden" placeholder="Cevap taslağı burada görünecek..."></textarea>
+      <div id="reply-actions" class="hidden">
+        <button id="copy-reply-btn" class="btn-secondary">📋 Kopyala</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
